@@ -1,7 +1,7 @@
 #pragma once
 
 #include <stddef.h>
-#include <stdint.h> 
+#include <stdint.h>
 
 struct AVLNode {
     AVLNode *parent = NULL;
@@ -12,8 +12,11 @@ struct AVLNode {
 
 inline void avl_init(AVLNode *node) {
     node->left = node->right = node->parent = NULL;
-    node->height = 1; 
+    node->height = 1;
 }
 
-static uint32_t avl_height(AVLNode *node);
-static void avl_update(AVLNode *node); 
+// Rebalance from `node` up to the root. Returns the new root.
+AVLNode *avl_fix(AVLNode *node);
+
+// Remove `node` from the tree. Returns the new root.
+AVLNode *avl_del(AVLNode *node);

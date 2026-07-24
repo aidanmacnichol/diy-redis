@@ -2,6 +2,10 @@
 
 My DIY implementation of Redis (from *Build Your Own Redis with C/C++*).
 
+### A few highlights:
+- event loop for non-threaded concurrency w/ pipelining
+- custom intrusive hashtable implementation
+
 ## Build & run server
 
 ```bash
@@ -36,8 +40,9 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Or run the binary directly:
+Or run binaries directly:
 
 ```bash
 ./build/hashtable_test
+./build/avl_test
 ```
